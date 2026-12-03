@@ -13,7 +13,7 @@ tailwind.config={theme:{extend:{
 </script>
 <style>
 /* VOICE  風格實驗室：每個九宮格是一件標本，配編號，看到喜歡的用編號告訴 Claude
-   IDEA   一格一個世界：主題本身決定造型（AI＝神經網路、賦學＝黑板 PDCA、開公司＝台灣街頭招牌…）
+   IDEA   一格一個世界：主題本身決定造型（AI＝神經網路、賦學＝黑板 PDCA、賦產＝產線 Andon 看板…）
    PICTURE 九宮格本身就是主畫面，佔滿一屏；右側是標本卡（編號、配方、收錄）
    COLOUR 每件標本自帶全場景色；外框導覽列固定深色，讓標本自己說話
    TYPE   Noto Sans TC／Noto Serif TC／霞鶩文楷／Barlow Condensed／JetBrains Mono，依標本切換 */
@@ -25,7 +25,7 @@ html,body{margin:0;background:#09090b;font-family:"Noto Sans TC",system-ui,sans-
 
 <header class="fixed top-0 inset-x-0 z-30 bg-zinc-950/85 backdrop-blur-xl border-b border-white/10" style="padding-top:env(safe-area-inset-top,0px)">
   <div class="flex items-center gap-3 px-3 h-14">
-    <div class="shrink-0 leading-tight"><div class="font-cond font-extrabold text-[15px] tracking-wide text-amber-300">GRID LAB</div><div class="text-[11px] text-zinc-400">曼陀羅 Jan.3 2026</div></div>
+    <div class="shrink-0 leading-tight"><div class="font-cond font-extrabold text-[15px] tracking-wide text-amber-300">GRID LAB</div><div class="text-[11px] text-zinc-400">賦產科技 · 商模</div></div>
     <nav id="strip" class="flex-1 flex gap-1 overflow-x-auto [scrollbar-width:none]"></nav>
   </div>
   <div class="h-[3px] bg-white/5"><div id="prog" class="h-full bg-gradient-to-r from-amber-300 via-pink-400 to-sky-400 transition-all duration-500"></div></div>
@@ -43,7 +43,7 @@ html,body{margin:0;background:#09090b;font-family:"Noto Sans TC",system-ui,sans-
   <div class="max-w-[1400px] mx-auto">
     <div class="flex flex-wrap items-end justify-between gap-2 mb-3">
       <div><div class="font-cond font-extrabold text-amber-300 tracking-wide">MATRIX</div><h1 class="text-2xl font-black">產業 × 生活 矩陣</h1></div>
-      <p class="text-xs text-zinc-400 max-w-2xl leading-relaxed">橫軸（黃色列）：製造、科技、金融、能源（能源分空氣、陽光、水、地(礦)、電）。上方第一象限：服務、產品；下方第四象限：食衣住行育樂醫療。每格填「可發展的項目」，再按「＋ 對應商模」：先選商模，再從該商模的九宮格點選。內容自動儲存。</p>
+      <p class="text-xs text-zinc-400 max-w-2xl leading-relaxed">橫軸（黃色列）：製造、科技、金融、能源（能源分空氣、陽光、水、地(礦)、電）。上方第一象限：服務、產品；下方第四象限：食衣住行育樂醫療。每格填「可發展的項目」，再按「＋ 對應商模」：先選商模，再從該商模的九宮格點選。內容自動存在這台裝置的瀏覽器。</p>
       <div id="cloud" class="w-full flex flex-wrap items-center gap-2 text-xs"></div>
     </div>
     <div class="overflow-auto rounded-2xl ring-1 ring-white/10 bg-zinc-950/70 max-h-[calc(100dvh-190px)]"><table id="mxt" class="border-separate border-spacing-0 min-w-[1100px] w-full text-sm"></table></div>
@@ -55,9 +55,9 @@ html,body{margin:0;background:#09090b;font-family:"Noto Sans TC",system-ui,sans-
 <script>
 {
 /* ───────── 原檔資料 ───────── */
-const D={"center":"Jan.3 2026","themes":[{"n":"學習","h":210,"items":[{"n":"閱讀","c":[null,null,null,null,"PAIA教學",null,null,null]},null,{"n":"精實","c":["單點瓶頸","多站混亂","換款冗長",null,null,null,null,null]},{"n":"電機","c":[null,"軟體用來實現想法",null,null,"機電用來實現做法",null,"WMS RFID",null]},{"n":"Excel","c":[null,null,null,null,"Appsheet",null,null,null]},null,{"n":"會計","c":[null,null,null,null,null,null,null,null]},null]},{"n":"健康","h":150,"items":[{"n":"飲食","c":[]},{"n":"運動","c":[]},null,{"n":"左手","c":[]},null,null,null,null]},{"n":"三情","h":12,"items":[{"n":"媽媽","c":[]},{"n":"妹妹","c":[]},{"n":"外甥","c":[]},{"n":"俞希","c":[]},null,null,null,null]},{"n":"創業","h":38,"items":[]},{"n":"人際","h":285,"items":[{"n":"立宗哥","c":[null,null,null,null,"共情",null,null,null]},{"n":"人性","c":[null,"查理蒙格",null,null,null,null,null,null]},{"n":"多語言","c":[]},null,{"n":"英文","c":[]},null,null,null]},{"n":"開公司","h":178,"items":[{"n":"古物","c":[]},{"n":"娃娃機","c":[]},{"n":"跨境電商","c":[]},{"n":"MM","c":[]},{"n":"課程","c":["偏鄉自學","小紅書",null,null,null,null,null,null],"a":"IE"},null,null,null]},{"n":"助人","h":330,"items":[null,null,null,null,null,null,{"n":"助人","c":[null,null,null,null,"0-1",null,null,null]},null]},{"n":"行銷","h":248,"items":[{"n":"探逐積","c":[]},{"n":"賦產科","c":["Logo","名片","官網","社群",null,null,null,null]},{"n":"B2B","c":[]},{"n":"OPO","c":[]},{"n":"LT","c":["公司介紹 Joan","宣傳影片",null,null,null,null,null,null]},null,null,null],"note":"麥肯錫step7整理問題_顧問型銷售_內部導師、使用者、採購、總經理(專業經理)、董事長(出錢)"}]};
+const D={"center":"創業","themes":[{"n":"創業","h":38,"items":[]}]};
 const K=(n,c)=>({n,c:Array.from({length:8},(_,i)=>(c&&c[i])||null)});
-D.themes[3].items=[K("商模一 賦產(服務)",["單點瓶頸","多站混亂","換款冗長"]),K("商模零 AI"),K("商模四 賦展"),K("商模二 賦產(產品)",["資訊傳遞","生產順序","進行中客戶","set logic"]),K("商模五 賦盈 賦騰"),K("商模三 賦學",["主題選定","目標設定","現況調查","未來計畫","真因追查","標準複製","效果確認","對策試行"]),K("商模七 教育 醫療"),K("商模六 異業(非製造業)")];
+D.themes[0].items=[K("商模一 賦產(服務)",["單點瓶頸","多站混亂","換款冗長"]),K("商模零 AI"),K("商模四 賦展"),K("商模二 賦產(產品)",["資訊傳遞","生產順序","進行中客戶","set logic"]),K("商模五 賦盈 賦騰"),K("商模三 賦學",["主題選定","目標設定","現況調查","未來計畫","真因追查","標準複製","效果確認","對策試行"]),K("商模七 教育 醫療"),K("商模六 異業(非製造業)")];
 const ORD="零一二三四五六七",mNum=n=>ORD.indexOf(n[2]);
 
 const $=s=>document.querySelector(s);
@@ -68,39 +68,12 @@ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 /* ───────── 17 件標本：L0 第一層、T1–T8 第二層、M0–M7 商模 ───────── */
 const CELL9=[[50,50],[150,50],[250,50],[50,150],[250,150],[50,250],[150,250],[250,250]];
 const R=[
-{id:"L0",grp:"第一層",name:"曼陀羅輪盤",idea:"八大主題繞著中心排成一圈，外環慢慢轉，像一枚徽章。",dark:1,ring:1,
+{id:"L0",grp:"總覽",name:"商模輪盤",idea:"八個商模繞著「創業」排成一圈，外環慢慢轉；點任一個商模跳到它的標本。",dark:1,ring:1,
  stage:"bg-[#0b0718] bg-[radial-gradient(circle_at_50%_45%,#3b1d6e_0,transparent_65%)]",
  deco:()=>`<div class="absolute inset-[2%] rounded-full bg-[repeating-conic-gradient(from_0deg,rgba(253,230,138,.16)_0_3deg,transparent_3deg_15deg)] animate-[spin_90s_linear_infinite]"></div><div class="absolute inset-[13%] rounded-full border border-amber-200/25"></div><div class="absolute inset-[27%] rounded-full border border-dashed border-amber-200/25 animate-[spin_40s_linear_infinite_reverse]"></div>`,
  cell:()=>"w-[22%] aspect-square rounded-full grid place-items-center text-center p-[2%] font-black text-white ring-1 ring-white/40 bg-[radial-gradient(circle_at_30%_25%,hsl(var(--h)_85%_68%),hsl(var(--h)_70%_26%))] shadow-[0_0_34px_-4px_hsl(var(--h)_90%_60%)] hover:scale-110 transition duration-300",
  center:"w-[30%] aspect-square rounded-full p-[3px] bg-[conic-gradient(from_90deg,#fbbf24,#f472b6,#818cf8,#34d399,#fbbf24)] shadow-[0_0_60px_rgba(251,191,36,.35)]",
  ci:"w-full h-full rounded-full bg-[#0b0718] grid place-items-center text-amber-100 font-black text-center"},
-
-{id:"T1",th:"學習",grp:"第二層 · 學習",name:"星圖",idea:"每個學習方向是一顆行星，太陽在中間；有第三層的星星會亮。",dark:1,
- stage:"bg-[#030712] bg-[radial-gradient(ellipse_at_70%_10%,#1e3a8a_0,transparent_55%)]",
- sdeco:()=>{seed=11;return Array.from({length:90},()=>`<span class="absolute rounded-full bg-white ${rnd()>.7?"animate-pulse":""}" style="left:${rnd()*100}%;top:${rnd()*100}%;width:${1+rnd()*2}px;height:${1+rnd()*2}px;opacity:${.3+rnd()*.7}"></span>`).join("")},
- deco:()=>`<div class="absolute inset-[8%] rounded-full border border-sky-300/15"></div><div class="absolute inset-[24%] rounded-full border border-sky-300/10"></div>`,
- grid:"grid grid-cols-3 grid-rows-3 gap-[7%] p-[6%]",
- cell:()=>"rounded-full grid place-items-center text-center font-bold text-sky-50 bg-[radial-gradient(circle_at_35%_30%,#7dd3fc,#1e40af_58%,#0b1026)] shadow-[0_0_40px_-6px_#38bdf8] ring-1 ring-sky-300/40 hover:shadow-[0_0_70px_0_#38bdf8] hover:scale-105 transition",
- center:"rounded-full grid place-items-center text-center font-black text-amber-950 bg-[radial-gradient(circle_at_35%_30%,#fef3c7,#f59e0b_55%,#b45309)] shadow-[0_0_90px_10px_rgba(245,158,11,.45)]",
- empty:()=>"rounded-full border border-dashed border-sky-300/20 scale-[.45]"},
-
-{id:"T0",th:"健康",grp:"第二層 · 健康",name:"生命監視器",idea:"ICU 監視器：每格一個頻道，中心跟著心跳閃，背景跑心電圖。",dark:1,
- stage:"bg-black bg-[linear-gradient(rgba(16,185,129,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,.06)_1px,transparent_1px)] bg-[length:28px_28px]",
- deco:()=>`<svg class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-[34%] opacity-40" viewBox="0 0 300 60" preserveAspectRatio="none"><polyline class="animate-trace" style="stroke-dasharray:700;stroke-dashoffset:700" fill="none" stroke="#34d399" stroke-width="1.5" points="0,30 40,30 50,30 56,8 62,52 68,30 110,30 150,30 156,4 162,56 168,30 210,30 250,30 256,10 262,50 268,30 300,30"/></svg>`,
- grid:"grid grid-cols-3 grid-rows-3 gap-[3%] p-[2%]",
- cell:()=>"relative rounded-md border border-emerald-500/50 bg-emerald-950/50 font-mono text-emerald-300 flex flex-col justify-between p-[7%] text-left shadow-[inset_0_0_24px_rgba(16,185,129,.18)] hover:bg-emerald-900/50 transition",
- label:(k,t)=>`<span class="text-[2.2cqw] text-emerald-500/70">CH-0${k+1}</span><b>${esc(t)}</b><span class="text-[2.4cqw] text-emerald-400 tracking-tighter">▁▂▅▇▅▂▁▂▅</span>`,
- center:"rounded-md bg-emerald-400 text-black font-black grid place-items-center animate-[pulse_1.1s_ease-in-out_infinite] shadow-[0_0_50px_rgba(52,211,153,.6)]",
- empty:()=>"rounded-md border border-dashed border-emerald-500/20 grid place-items-center font-mono text-emerald-700 text-[2.2cqw]",
- el:k=>`NO SIGNAL 0${k+1}`},
-
-{id:"T4",th:"三情",grp:"第二層 · 三情（親 友 愛）",name:"拍立得牆",idea:"親人、朋友、愛人像一張張拍立得，貼著紙膠帶、各歪一點角度。",dark:1,
- stage:"bg-[#3b0d1a] bg-[radial-gradient(circle_at_50%_0,#881337,transparent_60%)]",
- grid:"grid grid-cols-3 grid-rows-3 gap-[5%] p-[5%]",
- cell:k=>`relative bg-white p-[6%] pb-[24%] text-stone-800 font-kai font-bold shadow-[0_18px_30px_-8px_rgba(0,0,0,.65)] hover:rotate-0 hover:scale-105 transition ${P(k,["-rotate-6","rotate-3","-rotate-2","rotate-6","-rotate-3","rotate-2","-rotate-6","rotate-3"])}`,
- label:(k,t)=>`<span class="absolute -top-[6%] left-1/2 -translate-x-1/2 w-[46%] h-[12%] bg-yellow-100/80 rotate-[-4deg]"></span><span class="block w-full h-full bg-[linear-gradient(135deg,hsl(${(k*47)%360}_70%_75%),hsl(${(k*47+60)%360}_70%_45%))]"></span><span class="absolute bottom-[5%] inset-x-0 text-center">${esc(t)}</span>`,
- center:"rounded-full grid place-items-center text-white font-black bg-rose-500 shadow-[0_0_0_10px_rgba(244,63,94,.25),0_0_0_22px_rgba(244,63,94,.12)] m-[8%]",
- empty:k=>`border-2 border-dashed border-white/15 ${P(k,["rotate-3","-rotate-2"])}`},
 
 {id:"T2",th:"創業",grp:"第二層 · 創業",name:"發射台",idea:"八個商模是八顆發射按鈕；點下去直接飛到那個商模的標本。",dark:1,
  stage:"bg-[linear-gradient(to_top,#7c2d12_0%,#1c1917_42%,#020617_100%)]",
@@ -108,38 +81,6 @@ const R=[
  cell:()=>"rounded-xl bg-zinc-900 border-2 border-zinc-700 text-zinc-100 font-black flex flex-col items-start justify-between p-[8%] text-left shadow-[0_8px_0_#000,inset_0_1px_0_rgba(255,255,255,.12)] hover:-translate-y-1 hover:border-orange-500 hover:shadow-[0_12px_0_#000,0_0_36px_rgba(249,115,22,.6)] transition",
  label:(k,t)=>`<span class="font-cond text-orange-500 text-[7cqw] leading-none">M${mNum(t)}</span><span>${esc(t.slice(4))}</span>`,
  center:"rounded-full grid place-items-center text-center font-black text-black bg-[radial-gradient(circle,#fde68a,#f97316_60%,#9a3412)] shadow-[0_0_70px_rgba(249,115,22,.75)] ring-4 ring-orange-300/40 ring-offset-4 ring-offset-black m-[6%]"},
-
-{id:"T5",th:"人際",grp:"第二層 · 人際",name:"地鐵路線圖",idea:"每個人是一個站，中心是轉乘站；一條線一種關係。",dark:0,
- stage:"bg-white",
- deco:it=>`<svg class="absolute inset-0 w-full h-full" viewBox="0 0 300 300">${it.map((x,k)=>x?`<line x1="150" y1="150" x2="${CELL9[k][0]}" y2="${CELL9[k][1]}" stroke="${P(k,["#e3002c","#0070bd","#008659","#f8b61c","#8246af","#00a3ad","#f07c00","#c48c31"])}" stroke-width="12" stroke-linecap="round"/>`:"").join("")}</svg>`,
- grid:"grid grid-cols-3 grid-rows-3",
- cell:()=>"relative grid place-items-center text-zinc-900 font-bold group",
- label:(k,t)=>`<span class="w-[40%] aspect-square rounded-full bg-white border-[1.6cqw] group-hover:scale-125 transition" style="border-color:${P(k,["#e3002c","#0070bd","#008659","#f8b61c","#8246af","#00a3ad","#f07c00","#c48c31"])}"></span><span class="absolute bottom-[6%] bg-white px-[6%] rounded shadow ring-1 ring-black/10">${esc(t)}</span>`,
- center:"rounded-[28%] bg-zinc-900 text-white font-black grid place-items-center ring-[1.6cqw] ring-white shadow-2xl m-[14%]",
- empty:()=>""},
-
-{id:"T3",th:"開公司",grp:"第二層 · 開公司",name:"台灣街頭招牌",idea:"直式店招、紅黃藍綠撞色、中心一塊閃爍霓虹，像騎樓下的一排店。",dark:1,
- stage:"bg-[#141414] bg-[linear-gradient(rgba(255,255,255,.035)_2px,transparent_2px)] bg-[length:100%_9px]",
- grid:"grid grid-cols-3 grid-rows-3 gap-[4%] p-[3%]",
- cell:k=>`rounded-sm border-[1.2cqw] border-white/90 font-black [writing-mode:vertical-rl] tracking-[.18em] grid place-items-center shadow-[0_0_0_.6cqw_#000,0_0_30px_rgba(255,255,255,.12)] hover:scale-[1.04] transition ${P(k,["bg-red-600 text-yellow-200","bg-yellow-400 text-red-700","bg-blue-700 text-white","bg-emerald-600 text-white","bg-white text-red-600"])}`,
- center:"bg-black border-[1.2cqw] border-pink-500 text-pink-200 font-black grid place-items-center shadow-[0_0_24px_#ec4899,inset_0_0_24px_#ec4899] [text-shadow:0_0_12px_#ec4899] animate-flicker",
- empty:()=>"border-2 border-dashed border-white/10 grid place-items-center text-white/25 text-[2.4cqw]",
- el:()=>"招租中"},
-
-{id:"T7",th:"助人",grp:"第二層 · 助人",name:"紙雕層疊",idea:"一層一層的紙雕，中心像同心圓往外擴散，暖暖的。",dark:0,
- stage:"bg-teal-600 bg-[radial-gradient(circle_at_50%_40%,#2dd4bf,transparent_60%)]",
- grid:"grid grid-cols-3 grid-rows-3 gap-[6%] p-[6%]",
- cell:()=>"rounded-[28%] bg-teal-50 text-teal-900 font-black grid place-items-center shadow-[inset_0_1px_0_#fff,0_8px_0_-2px_#0f766e,0_16px_0_-4px_#115e59,0_26px_30px_-10px_rgba(0,0,0,.45)] hover:-translate-y-1 transition",
- center:"rounded-full bg-orange-400 text-white font-black grid place-items-center shadow-[0_0_0_2cqw_#fdba74,0_0_0_4cqw_#fed7aa,0_24px_40px_rgba(0,0,0,.35)]",
- empty:()=>"rounded-[28%] border-2 border-dashed border-teal-100/40"},
-
-{id:"T6",th:"行銷",grp:"第二層 · 行銷",name:"社群動態牆",idea:"每格是一則貼文卡；漸層底、頭像環，行銷的語言。",dark:1,
- stage:"bg-[linear-gradient(135deg,#f9ce34,#ee2a7b_50%,#6228d7)]",
- grid:"grid grid-cols-3 grid-rows-3 gap-[3%] p-[2%]",
- cell:()=>"rounded-2xl bg-white/95 text-zinc-900 shadow-xl p-[7%] flex flex-col justify-between text-left hover:-translate-y-1 hover:shadow-2xl transition",
- label:(k,t)=>`<span class="flex items-center gap-[4%]"><span class="w-[24%] aspect-square rounded-full p-[3%] bg-[conic-gradient(#f9ce34,#ee2a7b,#6228d7,#f9ce34)]"><span class="block w-full h-full rounded-full bg-white"></span></span><span class="text-[2cqw] text-zinc-500">@flowchain</span></span><b>${esc(t)}</b><span class="text-[2.4cqw] text-zinc-400 tracking-[.3em]">♡ ↻ ⌁</span>`,
- center:"rounded-2xl bg-black text-white font-black grid place-items-center",
- empty:()=>"rounded-2xl border-2 border-dashed border-white/40"},
 
 {id:"M0",grp:"商模零",name:"神經網路",idea:"中心是模型核心，八條連線是待接的節點；有內容的節點會亮。",dark:1,
  stage:"bg-[#05010f] bg-[radial-gradient(circle_at_50%_45%,#2e1065,transparent_60%)]",
@@ -216,11 +157,11 @@ const R=[
 
 R.sort((a,b)=>(a.id==="L0"?-1:a.id[0]==="T"?+a.id[1]:10+ +a.id[1])-(b.id==="L0"?-1:b.id[0]==="T"?+b.id[1]:10+ +b.id[1]));
 /* 第一層排列：正上 T0，左邊由上而下 T1–T3，右邊由上而下 T4–T6，正下 T7 */
-const TORD=["健康","學習","創業","開公司","三情","人際","行銷","助人"],TANG=[-90,-135,180,135,-45,0,45,90];
+const TANG=[-90,-45,0,45,90,135,180,225];
 /* ───────── 每件標本的內容 ───────── */
 const TI=i=>D.themes[i];
 function data(r){
-  if(r.id==="L0")return{center:D.center,items:TORD.map((n,k)=>({t:n,h:D.themes.find(x=>x.n===n).h,go:"T"+k}))};
+  if(r.id==="L0"){const ms=D.themes[0].items.slice().sort((a,b)=>mNum(a.n)-mNum(b.n));return{center:"創業",items:ms.map((x,k)=>({t:x.n,h:(200+k*45)%360,go:"M"+mNum(x.n)}))}}
   if(r.id[0]==="T"){const T=D.themes.find(x=>x.n===r.th);return{center:T.n,note:T.note,items:T.items.map(x=>x&&{t:x.n,h:T.h,sub:x.c.filter(Boolean),a:x.a,go:r.th==="創業"?"M"+mNum(x.n):null})}}
   const m=D.themes[3].items.find(x=>mNum(x.n)===+r.id[1]);
   return{center:m.n,items:m.c.map(s=>s&&{t:s,h:38})};
@@ -248,14 +189,14 @@ function panel(r){
   $("#panel").className="w-full lg:w-[340px] rounded-3xl p-5 backdrop-blur-xl "+cls;
   $("#panel").innerHTML=`<div class="flex items-baseline gap-3"><span class="font-cond font-extrabold text-[56px] leading-none">${r.id}</span><div><div class="text-xs ${mut}">${esc(r.grp)}</div><div class="text-xl font-black">${esc(r.name)}</div></div></div>
   <p class="mt-3 text-[15px] leading-relaxed">${esc(r.idea)}</p>
-  ${x?`<div class="mt-3 rounded-2xl ${r.dark?"bg-white/10":"bg-black/5"} p-3 text-sm"><b>${esc(x.t)}${x.a?"（"+esc(x.a)+"）":""}</b><div class="${mut} mt-1">${x.sub?(x.sub.length?"第三層："+x.sub.map(esc).join("、"):"這格還沒有第三層內容"):"第三層細項"}</div></div>`:`<p class="mt-3 text-xs ${mut}">${r.id==="L0"?"點主題 → 跳到它的第二層標本":r.th==="創業"?"點商模 → 跳到那個商模的標本":"點格子看第三層內容"}</p>`}
+  ${x?`<div class="mt-3 rounded-2xl ${r.dark?"bg-white/10":"bg-black/5"} p-3 text-sm"><b>${esc(x.t)}${x.a?"（"+esc(x.a)+"）":""}</b><div class="${mut} mt-1">${x.sub?(x.sub.length?"第三層："+x.sub.map(esc).join("、"):"這格還沒有第三層內容"):"第三層細項"}</div></div>`:`<p class="mt-3 text-xs ${mut}">${r.id==="L0"?"點商模 → 跳到那個商模的標本":r.th==="創業"?"點商模 → 跳到那個商模的標本":"點格子看第三層內容"}</p>`}
   ${d.note?`<p class="mt-3 text-xs ${mut}">${esc(d.note)}</p>`:""}
   <details class="mt-4 text-xs"><summary class="cursor-pointer ${mut}">Tailwind 配方</summary><div class="mt-2 space-y-2">${recipe.map(([k,v])=>`<div><div class="${mut}">${k}</div><code class="block font-mono break-all rounded-lg p-2 ${r.dark?"bg-black/40":"bg-black/5"}">${esc(v)}</code></div>`).join("")}</div></details>
   <div class="mt-4 flex justify-between"><button id="pv" class="h-10 px-4 rounded-full ${r.dark?"ring-1 ring-white/25":"ring-1 ring-black/15"}">‹ ${R[(cur+R.length-1)%R.length].id}</button><button id="nx" class="h-10 px-4 rounded-full ${r.dark?"ring-1 ring-white/25":"ring-1 ring-black/15"}">${R[(cur+1)%R.length].id} ›</button></div>`;
   $("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);
 }
 function strip(){
-  $("#strip").innerHTML=R.map((r,i)=>`${i===1||i===9?'<span class="w-px bg-white/15 mx-1 shrink-0"></span>':""}<button data-i="${i}" class="shrink-0 h-9 px-3 rounded-full text-sm font-cond font-extrabold tracking-wide transition ${i===cur&&!MX?"bg-white text-black":"text-zinc-300 hover:bg-white/10"}" title="${esc(r.name)}">${r.id}</button>`).join("")+`<span class="w-px bg-white/15 mx-1 shrink-0"></span><button data-mx class="shrink-0 h-9 px-3 rounded-full text-sm font-extrabold transition ${MX?"bg-amber-300 text-black":"text-amber-300 hover:bg-white/10"}">MX 矩陣</button>`;
+  $("#strip").innerHTML=R.map((r,i)=>`${i===1||i===2?'<span class="w-px bg-white/15 mx-1 shrink-0"></span>':""}<button data-i="${i}" class="shrink-0 h-9 px-3 rounded-full text-sm font-cond font-extrabold tracking-wide transition ${i===cur&&!MX?"bg-white text-black":"text-zinc-300 hover:bg-white/10"}" title="${esc(r.name)}">${r.id}</button>`).join("")+`<span class="w-px bg-white/15 mx-1 shrink-0"></span><button data-mx class="shrink-0 h-9 px-3 rounded-full text-sm font-extrabold transition ${MX?"bg-amber-300 text-black":"text-amber-300 hover:bg-white/10"}">MX 矩陣</button>`;
   const b=MX?$("#strip [data-mx]"):$(`#strip [data-i="${cur}"]`);if(b)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
   $("#prog").style.width=((cur+1)/R.length*100)+"%";
 }
@@ -276,7 +217,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){closePk();return}if(MX||/TEX
 
 /* ───────── 矩陣（原檔功能） ───────── */
 const OLDR=["食","衣","住","行","育","樂","醫療"],OLDC=["製造","服務","科技","金融","能源"],Q1=["服務","產品"],ROWS=[...Q1,...OLDR],COLS=["製造","科技","金融","能源"],EN=["空氣","陽光","水","地(礦)","電"],LEAF=[...COLS.slice(0,3),...EN];
-const MS=D.themes[3].items.slice().sort((a,b)=>mNum(a.n)-mNum(b.n));
+const MS=D.themes[0].items.slice().sort((a,b)=>mNum(a.n)-mNum(b.n));
 const AX="bg-amber-300 text-black font-black text-center px-2 py-2 border-r border-black/15";
 $("#mxt").innerHTML="<tbody>"+ROWS.map((r,i)=>(i===Q1.length?`<tr><th rowspan="2" class="sticky left-0 z-10 bg-amber-300 border-r border-black/15"></th>${COLS.map(c=>c==="能源"?`<th colspan="${EN.length}" class="${AX}">能源</th>`:`<th rowspan="2" class="${AX}">${c}</th>`).join("")}</tr><tr>${EN.map(s=>`<th class="${AX} border-t border-black/15 text-xs">${s}</th>`).join("")}</tr>`:"")
  +`<tr><th class="sticky left-0 z-10 bg-zinc-900 text-left px-3 py-2 border-b border-r border-white/10 font-black text-base w-[76px] ${i<Q1.length?"text-sky-300":"text-rose-300"}">${r}${i===0?'<small class="block font-normal text-[10px] text-zinc-500">第一象限</small>':i===Q1.length?'<small class="block font-normal text-[10px] text-zinc-500">第四象限</small>':""}</th>`
@@ -309,32 +250,8 @@ pkov.addEventListener("click",e=>{
   const c=e.target.closest("[data-k]");if(c&&pk.x){addM(pk.k,pk.x.n.split(" ")[0]+" › "+pk.x.c[+c.dataset.k]);closePk();return}
   if(e.target.closest("[data-self]")){addM(pk.k,pk.x.n);closePk()}});
 
-/* ───────── 雲端：Apps Script＋Google Sheet ───────── */
-const API="https://script.google.com/macros/s/AKfycbyWeQvAShMYUBOPjZ7qKxJcU8T3L8ZiMkUuYjiAStApa7bhrOMtMw8EjTFS6IcNZ8JF/exec";
-let KEYC="",cloudOK=false,cTm=0;try{KEYC=localStorage.getItem("mx-key")||""}catch(_){}
-const BTN="h-8 px-3 rounded-full font-bold";
-function cloudUI(msg){const c=$("#cloud");
-  c.innerHTML=KEYC?`<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 text-emerald-300 px-3 h-8"><span class="w-2 h-2 rounded-full bg-emerald-400 ${cloudOK?"":"animate-pulse"}"></span>${esc(msg||"雲端已連線")}</span><button data-unlink class="${BTN} ring-1 ring-white/20 text-zinc-300">中斷這台裝置</button>`
-  :`<input id="ckey" placeholder="雲端存取碼" autocomplete="off" class="h-8 w-40 rounded-full bg-white/5 ring-1 ring-white/15 focus:ring-amber-300 outline-none px-3 text-[16px] sm:text-xs text-zinc-100"><button data-link class="${BTN} bg-amber-300 text-black">連線雲端</button><span class="text-zinc-400">${esc(msg||"目前只存在這個瀏覽器")}</span>`}
-async function cloudLoad(){
-  if(!KEYC||!/^https:/.test(API)){cloudUI();return}
-  cloudUI("讀取雲端中…");
-  try{const j=await (await fetch(API+"?key="+encodeURIComponent(KEYC))).json();
-    if(!j.ok){KEYC="";try{localStorage.removeItem("mx-key")}catch(_){}cloudUI("存取碼不對，請重新輸入");return}
-    cloudOK=true;
-    if(Object.keys(j.cells||{}).length){M=j.cells;fill();try{localStorage.setItem("mx",JSON.stringify(M))}catch(_){}cloudUI("雲端已連線，已載入")}
-    else if(Object.keys(M).length){cloudUI("雲端已連線");cloudSave()}else cloudUI("雲端已連線");
-  }catch(_){cloudUI("連不到雲端，先存在這個瀏覽器")}}
-function cloudSave(){if(!cloudOK)return;clearTimeout(cTm);cTm=setTimeout(async()=>{
-  cloudUI("儲存中…");const body=JSON.stringify({key:KEYC,cells:M});
-  const t=()=>new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});
-  try{const j=await (await fetch(API,{method:"POST",body,headers:{"Content-Type":"text/plain;charset=utf-8"}})).json();cloudUI(j.ok?"已存到雲端 "+t():"雲端儲存失敗")}
-  catch(_){try{await fetch(API,{method:"POST",mode:"no-cors",body,headers:{"Content-Type":"text/plain"}});cloudUI("已送出到雲端 "+t())}catch(__){cloudUI("雲端儲存失敗，先存在這個瀏覽器")}}},400)}
-$("#cloud").addEventListener("click",e=>{
-  if(e.target.closest("[data-link]")){const v=($("#ckey").value||"").trim();if(!v)return;KEYC=v;try{localStorage.setItem("mx-key",v)}catch(_){}cloudLoad()}
-  if(e.target.closest("[data-unlink]")){KEYC="";cloudOK=false;try{localStorage.removeItem("mx-key")}catch(_){}cloudUI()}});
-$("#cloud").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ckey")$("#cloud [data-link]").click()});
-cloudLoad();
+function cloudSave(){}
+$("#cloud").innerHTML='<span class="inline-flex items-center rounded-full bg-white/5 text-zinc-400 px-3 h-8">內容只存在這台裝置的瀏覽器</span>';
 addEventListener("hashchange",route);
 route();
 }
