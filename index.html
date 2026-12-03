@@ -44,6 +44,7 @@ html,body{margin:0;background:#09090b;font-family:"Noto Sans TC",system-ui,sans-
     <div class="flex flex-wrap items-end justify-between gap-2 mb-3">
       <div><div class="font-cond font-extrabold text-amber-300 tracking-wide">MATRIX</div><h1 class="text-2xl font-black">產業 × 生活 矩陣</h1></div>
       <p class="text-xs text-zinc-400 max-w-2xl leading-relaxed">橫軸（黃色列）：製造、科技、金融、能源（能源分空氣、陽光、水、地(礦)、電）。上方第一象限：服務、產品；下方第四象限：食衣住行育樂醫療。每格填「可發展的項目」，再按「＋ 對應商模」：先選商模，再從該商模的九宮格點選。內容自動儲存。</p>
+      <div id="cloud" class="w-full flex flex-wrap items-center gap-2 text-xs"></div>
     </div>
     <div class="overflow-auto rounded-2xl ring-1 ring-white/10 bg-zinc-950/70 max-h-[calc(100dvh-190px)]"><table id="mxt" class="border-separate border-spacing-0 min-w-[1100px] w-full text-sm"></table></div>
     <p id="mxs" class="text-xs text-zinc-400 mt-2"></p>
@@ -285,7 +286,7 @@ const asArr=v=>Array.isArray(v)?v:(v?[v]:[]);
 function mig(o){let ch=0;const r={};for(const k in o){const m=/^(\d)-(\d)$/.exec(k);if(m){r[OLDR[+m[1]]+"_"+OLDC[+m[2]]]=o[k];ch=1}else r[k]=o[k]}if(ch)setTimeout(save,0);return r}
 function fill(){document.querySelectorAll("#mxt textarea[data-k]").forEach(e=>{const v=(M[e.dataset.k]||{}).t||"";if(e.value!==v)e.value=v});
   document.querySelectorAll("#mxt [data-c]").forEach(d=>{const k=d.dataset.c;d.innerHTML=asArr((M[k]||{}).m).map((s,n)=>`<span class="inline-flex items-center rounded-full bg-amber-300 text-black text-xs pl-2.5 pr-0.5 py-0.5">${esc(s)}<button type="button" data-del="${esc(k)}|${n}" aria-label="移除" class="px-1.5 text-sm leading-none opacity-60 hover:opacity-100">×</button></span>`).join("")})}
-function save(){try{localStorage.setItem("mx",JSON.stringify(M))}catch(_){}
+function save(){try{localStorage.setItem("mx",JSON.stringify(M))}catch(_){}cloudSave();
   if(dbDoc)dbDoc.set({cells:M}).then(()=>{$("#mxs").textContent="已儲存"}).catch(()=>{$("#mxs").textContent="雲端儲存失敗，目前只存在這個瀏覽器"})}
 $("#mxt").addEventListener("input",e=>{const t=e.target;if(!t.dataset.k)return;(M[t.dataset.k]=M[t.dataset.k]||{}).t=t.value;clearTimeout(tm);tm=setTimeout(save,600)});
 try{M=JSON.parse(localStorage.getItem("mx")||"{}")}catch(_){M={}}
@@ -307,6 +308,33 @@ pkov.addEventListener("click",e=>{
   const m=e.target.closest("[data-m]");if(m){openPk(pk.k,MS[+m.dataset.m]);return}
   const c=e.target.closest("[data-k]");if(c&&pk.x){addM(pk.k,pk.x.n.split(" ")[0]+" › "+pk.x.c[+c.dataset.k]);closePk();return}
   if(e.target.closest("[data-self]")){addM(pk.k,pk.x.n);closePk()}});
+
+/* ───────── 雲端：Apps Script＋Google Sheet ───────── */
+const API="https://script.google.com/macros/s/AKfycbyWeQvAShMYUBOPjZ7qKxJcU8T3L8ZiMkUuYjiAStApa7bhrOMtMw8EjTFS6IcNZ8JF/exec";
+let KEYC="",cloudOK=false,cTm=0;try{KEYC=localStorage.getItem("mx-key")||""}catch(_){}
+const BTN="h-8 px-3 rounded-full font-bold";
+function cloudUI(msg){const c=$("#cloud");
+  c.innerHTML=KEYC?`<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 text-emerald-300 px-3 h-8"><span class="w-2 h-2 rounded-full bg-emerald-400 ${cloudOK?"":"animate-pulse"}"></span>${esc(msg||"雲端已連線")}</span><button data-unlink class="${BTN} ring-1 ring-white/20 text-zinc-300">中斷這台裝置</button>`
+  :`<input id="ckey" placeholder="雲端存取碼" autocomplete="off" class="h-8 w-40 rounded-full bg-white/5 ring-1 ring-white/15 focus:ring-amber-300 outline-none px-3 text-[16px] sm:text-xs text-zinc-100"><button data-link class="${BTN} bg-amber-300 text-black">連線雲端</button><span class="text-zinc-400">${esc(msg||"目前只存在這個瀏覽器")}</span>`}
+async function cloudLoad(){
+  if(!KEYC||!/^https:/.test(API)){cloudUI();return}
+  cloudUI("讀取雲端中…");
+  try{const j=await (await fetch(API+"?key="+encodeURIComponent(KEYC))).json();
+    if(!j.ok){KEYC="";try{localStorage.removeItem("mx-key")}catch(_){}cloudUI("存取碼不對，請重新輸入");return}
+    cloudOK=true;
+    if(Object.keys(j.cells||{}).length){M=j.cells;fill();try{localStorage.setItem("mx",JSON.stringify(M))}catch(_){}cloudUI("雲端已連線，已載入")}
+    else if(Object.keys(M).length){cloudUI("雲端已連線");cloudSave()}else cloudUI("雲端已連線");
+  }catch(_){cloudUI("連不到雲端，先存在這個瀏覽器")}}
+function cloudSave(){if(!cloudOK)return;clearTimeout(cTm);cTm=setTimeout(async()=>{
+  cloudUI("儲存中…");const body=JSON.stringify({key:KEYC,cells:M});
+  const t=()=>new Date().toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit"});
+  try{const j=await (await fetch(API,{method:"POST",body,headers:{"Content-Type":"text/plain;charset=utf-8"}})).json();cloudUI(j.ok?"已存到雲端 "+t():"雲端儲存失敗")}
+  catch(_){try{await fetch(API,{method:"POST",mode:"no-cors",body,headers:{"Content-Type":"text/plain"}});cloudUI("已送出到雲端 "+t())}catch(__){cloudUI("雲端儲存失敗，先存在這個瀏覽器")}}},400)}
+$("#cloud").addEventListener("click",e=>{
+  if(e.target.closest("[data-link]")){const v=($("#ckey").value||"").trim();if(!v)return;KEYC=v;try{localStorage.setItem("mx-key",v)}catch(_){}cloudLoad()}
+  if(e.target.closest("[data-unlink]")){KEYC="";cloudOK=false;try{localStorage.removeItem("mx-key")}catch(_){}cloudUI()}});
+$("#cloud").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ckey")$("#cloud [data-link]").click()});
+cloudLoad();
 addEventListener("hashchange",route);
 route();
 }
